@@ -168,7 +168,8 @@ async function createSvgSymbol(file: string, inputDir: string, iconNameTransform
   const symbol = root.ownerDocument.createElementNS(NAMESPACE.SVG, "symbol");
   symbol.setAttribute("id", fileName);
 
-  for (const node of svg.childNodes) {
+  // childNodes is live: appendChild moves each node out of it, so iterate a snapshot or every other node is skipped.
+  for (const node of Array.from(svg.childNodes)) {
     if (node.nodeType === Node.ELEMENT_NODE) {
       symbol.appendChild(node);
     }

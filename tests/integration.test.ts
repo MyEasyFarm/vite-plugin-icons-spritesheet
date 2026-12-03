@@ -77,6 +77,21 @@ describe("generateIcons", () => {
     assert.ok(sprite.includes("xlink:href"), "missing xlink:href");
   });
 
+  it("keeps every child of a minified SVG with adjacent elements", async () => {
+    const minifiedInput = path.join(tmpDir, "minified");
+    await mkdir(minifiedInput, { recursive: true });
+    await writeFile(
+      path.join(minifiedInput, "stack.svg"),
+      '<svg xmlns="http://www.w3.org/2000/svg"><path id="a"/><path id="b"/><path id="c"/></svg>',
+    );
+
+    await generateIcons({ inputDir: minifiedInput, outputFile, cwd: tmpDir });
+    const sprite = await readFile(outputFile, "utf8");
+    const pathIds = [...sprite.matchAll(/<path id="([^"]+)"/g)].map((m) => m[1]);
+
+    assert.deepStrictEqual(pathIds, ["a", "b", "c"]);
+  });
+
   it("generates TypeScript types when typesFile is set", async () => {
     await generateIcons({ inputDir, outputFile, typesFile: path.join(outputDir, "types.ts"), cwd: tmpDir });
 
