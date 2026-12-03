@@ -92,6 +92,21 @@ describe("generateIcons", () => {
     assert.deepStrictEqual(pathIds, ["a", "b", "c"]);
   });
 
+  it("names the symbol after the file even when the root svg has its own id", async () => {
+    const idInput = path.join(tmpDir, "with-id");
+    await mkdir(idInput, { recursive: true });
+    await writeFile(
+      path.join(idInput, "arrow-left.svg"),
+      '<svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" viewBox="0 0 24 24"><path/></svg>',
+    );
+
+    await generateIcons({ inputDir: idInput, outputFile, cwd: tmpDir });
+    const sprite = await readFile(outputFile, "utf8");
+    const symbolIds = [...sprite.matchAll(/<symbol[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
+
+    assert.deepStrictEqual(symbolIds, ["ArrowLeft"]);
+  });
+
   it("generates TypeScript types when typesFile is set", async () => {
     await generateIcons({ inputDir, outputFile, typesFile: path.join(outputDir, "types.ts"), cwd: tmpDir });
 

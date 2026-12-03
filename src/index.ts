@@ -143,7 +143,7 @@ function makeAssetsInlineLimit(
   };
 }
 
-const EXCLUDED_ATTRIBUTES = new Set(["xmlns", "xmlns:xlink", "version", "width", "height"]);
+const EXCLUDED_ATTRIBUTES = new Set(["id", "xmlns", "xmlns:xlink", "version", "width", "height"]);
 const parser = new DOMParser();
 function parseSvg(input: string) {
   try {
