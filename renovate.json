@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "customManagers:biomeVersions"],
   "prConcurrentLimit": 1,
   "vulnerabilityAlerts": {
     "description": "Raise the published floor to the lowest patched version so consumers can't resolve a vulnerable one",
